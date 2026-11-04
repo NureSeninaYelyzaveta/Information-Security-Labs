@@ -1,0 +1,187 @@
+﻿
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RSA — Система шифрування</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <div class="background-glow"></div>
+
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">R</div>
+            <div>
+                <h2>RSA<span>SECURE</span></h2>
+                <p>Система криптографічного захисту</p>
+            </div>
+        </div>
+
+        <div class="server-status">
+            <span class="status-dot"></span>
+            <span id="serverStatus">Очікування підключення</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <div class="hero-label">
+                <span class="hero-line"></span>
+                КРИПТОГРАФІЧНА СИСТЕМА
+            </div>
+
+            <h1>Шифрування даних <span>RSA</span></h1>
+
+            <p>
+                Асиметричне шифрування та захищений обмін
+                текстовими повідомленнями.
+            </p>
+        </section>
+
+        <section class="key-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">01 / КЛЮЧІ</span>
+                    <h2>Керування ключами</h2>
+                </div>
+
+                <button id="generateBtn" class="primary-btn">
+                    <span>⟳</span> Згенерувати ключі
+                </button>
+            </div>
+
+            <div class="keys-grid">
+
+                <div class="key-card">
+                    <div class="key-title">
+                        <span class="key-icon public-icon">↗</span>
+                        <div>
+                            <h3>Відкритий ключ</h3>
+                            <p>Використовується для шифрування</p>
+                        </div>
+                    </div>
+
+                    <div class="key-value">
+                        <label>Показник E</label>
+                        <div id="publicE">—</div>
+                    </div>
+
+                    <div class="key-value">
+                        <label>Модуль N</label>
+                        <div id="publicN">—</div>
+                    </div>
+                </div>
+
+                <div class="key-card private-card">
+                    <div class="key-title">
+                        <span class="key-icon private-icon">◆</span>
+                        <div>
+                            <h3>Закритий ключ</h3>
+                            <p>Зберігається на сервері</p>
+                        </div>
+                    </div>
+
+                    <div class="private-message">
+                        <span class="lock-icon">🔒</span>
+                        <p>
+                            Закритий ключ не передається
+                            клієнту та використовується
+                            сервером для розшифрування.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="workspace">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">02 / ОПЕРАЦІЇ</span>
+                    <h2>Робота з повідомленнями</h2>
+                </div>
+            </div>
+
+            <div class="workspace-grid">
+
+                <div class="work-card">
+                    <div class="card-heading">
+                        <span class="card-icon">01</span>
+                        <h3>Вхідне повідомлення</h3>
+                    </div>
+
+                    <textarea id="inputText"
+                              placeholder="Введіть текст для шифрування..."></textarea>
+
+                    <div class="text-info">
+                        <span>Вхідні дані</span>
+                        <span id="inputCount">0 символів</span>
+                    </div>
+
+                    <button id="encryptBtn" class="action-btn encrypt-btn">
+                        <span>⌁</span> Зашифрувати
+                    </button>
+                </div>
+
+                <div class="work-card">
+                    <div class="card-heading">
+                        <span class="card-icon">02</span>
+                        <h3>Результат шифрування</h3>
+                    </div>
+
+                    <textarea id="cipherText"
+                              placeholder="Тут з'явиться шифротекст..."></textarea>
+
+                    <div class="text-info">
+                        <span>Зашифровані дані</span>
+                        <span id="cipherCount">0 символів</span>
+                    </div>
+
+                    <button id="decryptBtn" class="action-btn decrypt-btn">
+                        <span>↻</span> Розшифрувати
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="result-section">
+            <div class="result-heading">
+                <div>
+                    <span class="section-number">03 / РЕЗУЛЬТАТ</span>
+                    <h2>Розшифроване повідомлення</h2>
+                </div>
+
+                <button id="copyBtn" class="secondary-btn">
+                    Копіювати результат
+                </button>
+            </div>
+
+            <div id="decryptedText" class="decrypted-output">
+                <span class="placeholder">
+                    Очікування результату розшифрування...
+                </span>
+            </div>
+        </section>
+
+        <div id="notification" class="notification"></div>
+
+    </main>
+
+    <footer>
+        <p>RSA SECURE SYSTEM</p>
+        <span>Навчальна реалізація алгоритму RSA · C# / ASP.NET Core</span>
+    </footer>
+
+    <script src="/js/script.js"></script>
+
+</body>
+</html>
