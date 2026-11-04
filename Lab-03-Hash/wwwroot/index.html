@@ -1,0 +1,179 @@
+﻿
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HashLab — Хеш-функції</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">#</span>
+            <span>HashLab</span>
+        </div>
+        <span class="header-label">Лабораторна робота №3</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <div class="hero-tag">КРИПТОГРАФІЯ</div>
+            <h1>Програмна реалізація<br>хеш-функцій</h1>
+            <p>
+                Обчислення хеш-значень, перевірка цілісності файлів
+                та автоматичний пошук колізій.
+            </p>
+        </section>
+
+        <!-- Обчислення хешу тексту -->
+        <section class="card">
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">01</span>
+                    <h2>Хешування тексту</h2>
+                </div>
+                <span class="section-icon">#</span>
+            </div>
+
+            <label for="inputText">Введіть текст</label>
+            <textarea id="inputText"
+                      placeholder="Введіть повідомлення для хешування..."></textarea>
+
+            <label for="textBits">Довжина хешу</label>
+            <select id="textBits">
+                <option value="2">2 біти</option>
+                <option value="4">4 біти</option>
+                <option value="8" selected>8 біт</option>
+            </select>
+
+            <button id="hashTextBtn" class="button primary">
+                Обчислити хеш
+            </button>
+
+            <div id="textHashResult" class="result hidden">
+                <div class="result-title">Результат хешування</div>
+                <div class="result-value" id="textHashValue"></div>
+                <div class="result-info" id="textHashHex"></div>
+            </div>
+        </section>
+
+        <!-- Хешування файлів -->
+        <section class="card">
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">02</span>
+                    <h2>Хешування файлів</h2>
+                </div>
+                <span class="section-icon">FILE</span>
+            </div>
+
+            <label for="fileInput">Оберіть файл</label>
+            <input type="file" id="fileInput">
+
+            <button id="hashFileBtn" class="button primary">
+                Обчислити дайджест
+            </button>
+
+            <div id="fileHashResult" class="result hidden">
+                <div class="result-title">Результати обчислення</div>
+                <div id="fileHashList"></div>
+            </div>
+        </section>
+
+
+
+        <!-- Пошук колізій -->
+        <section class="card">
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">03</span>
+                    <h2>Пошук колізій</h2>
+                </div>
+                <span class="section-icon">COL</span>
+            </div>
+
+            <label for="collisionText">Початкове повідомлення</label>
+            <textarea id="collisionText"
+                      placeholder="Введіть початковий текст...">Hello World</textarea>
+
+            <label for="collisionBits">Довжина хешу</label>
+            <select id="collisionBits">
+                <option value="2" selected>2 біти</option>
+                <option value="4">4 біти</option>
+                <option value="8">8 біт</option>
+            </select>
+
+            <label for="maxAttempts">Максимальна кількість спроб</label>
+            <input type="number"
+                   id="maxAttempts"
+                   value="1000"
+                   min="1"
+                   max="1000000">
+
+            <button class="button primary" id="collisionBtn">
+                Знайти колізію
+            </button>
+
+            <div class="result hidden" id="collisionResult">
+                <div class="result-title">Результат пошуку</div>
+                <div id="collisionInfo"></div>
+            </div>
+        </section>
+
+
+
+
+        <!-- Пошук колізії для файлу -->
+        <section class="card">
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">04</span>
+                    <h2>Пошук колізії файлу</h2>
+                </div>
+                <span class="section-icon">FILE COL</span>
+            </div>
+
+            <label for="fileCollisionInput">Оберіть файл</label>
+            <input type="file" id="fileCollisionInput">
+
+            <label for="fileCollisionBits">Довжина хешу</label>
+            <select id="fileCollisionBits">
+                <option value="2">2 біти</option>
+                <option value="4">4 біти</option>
+                <option value="8" selected>8 біт</option>
+            </select>
+
+            <label for="fileCollisionAttempts">Максимальна кількість спроб</label>
+            <input type="number"
+                   id="fileCollisionAttempts"
+                   value="10000"
+                   min="1"
+                   max="100000">
+
+            <button class="button primary" id="fileCollisionBtn">
+                Знайти колізію файлу
+            </button>
+
+            <div class="result hidden" id="fileCollisionResult">
+                <div class="result-title">Результат пошуку</div>
+                <div id="fileCollisionInfo"></div>
+            </div>
+        </section>
+
+
+        <div id="statusMessage" class="status hidden"></div>
+
+    </main>
+
+    <footer class="footer">
+        <p>HashLab · Лабораторна робота №3</p>
+        <span>Програмна реалізація хеш-функцій</span>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+
