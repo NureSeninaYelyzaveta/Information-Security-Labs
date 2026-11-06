@@ -1,0 +1,6 @@
+@БПтД_ЛБ_4_HostAddress = http://localhost:5027
+
+GET {{БПтД_ЛБ_4_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

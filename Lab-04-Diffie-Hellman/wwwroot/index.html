@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SecureChat — Diffie-Hellman</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Екран входу -->
+        <section class="login-screen" id="loginScreen">
+            <div class="login-card">
+
+                <div class="logo">
+                    <div class="logo-icon">🔐</div>
+                    <h1>SecureChat</h1>
+                </div>
+
+                <p class="login-description">
+                    Захищений обмін повідомленнями
+                    з використанням алгоритму Діффі — Геллмана
+                </p>
+
+                <form id="loginForm">
+                    <label for="usernameInput">
+                        Ваше ім'я
+                    </label>
+
+                    <input type="text"
+                           id="usernameInput"
+                           placeholder="Введіть ім'я..."
+                           maxlength="30"
+                           required>
+
+                    <button type="submit" class="primary-button">
+                        Увійти до чату
+                    </button>
+                </form>
+
+                <div class="login-security">
+                    <span>🔒</span>
+                    <span>Обмін ключами та AES-GCM шифрування</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Основний інтерфейс чату -->
+        <main class="chat-screen hidden" id="chatScreen">
+
+            <!-- Бічна панель -->
+            <aside class="sidebar">
+
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">🔐</div>
+                        <h2>SecureChat</h2>
+                    </div>
+
+                    <div class="connection-status" id="connectionStatus">
+                        <span class="status-dot"></span>
+                        <span>Підключення...</span>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <div class="avatar" id="myAvatar">U</div>
+
+                    <div class="profile-info">
+                        <h3 id="myUsername">Користувач</h3>
+                        <span>Ви в мережі</span>
+                    </div>
+                </div>
+
+                <div class="users-section">
+                    <div class="section-heading">
+                        <h3>Учасники</h3>
+                        <span class="users-count" id="usersCount">0</span>
+                    </div>
+
+                    <div class="users-list" id="usersList">
+                        <p class="empty-users">
+                            Поки немає інших учасників
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="encryption-indicator">
+                        <span>🔒</span>
+                        <div>
+                            <strong>Захищений режим</strong>
+                            <small>Diffie-Hellman + AES-GCM</small>
+                        </div>
+                    </div>
+
+                    <button class="logout-button" id="logoutButton">
+                        Вийти з чату
+                    </button>
+                </div>
+
+            </aside>
+
+            <!-- Основна область -->
+            <section class="chat-main">
+
+                <header class="chat-header">
+                    <div>
+                        <h2 id="chatTitle">Оберіть співрозмовника</h2>
+                        <p id="chatSubtitle">
+                            Виберіть користувача зі списку учасників
+                        </p>
+                    </div>
+
+                    <div class="chat-security">
+                        <span>🔐</span>
+                        <span>Зашифроване з'єднання</span>
+                    </div>
+                </header>
+
+                <!-- Повідомлення -->
+                <div class="messages-container" id="messagesContainer">
+
+                    <div class="welcome-message" id="welcomeMessage">
+                        <div class="welcome-icon">💬</div>
+
+                        <h2>Ласкаво просимо до SecureChat!</h2>
+
+                        <p>
+                            Оберіть користувача, щоб розпочати
+                            захищене спілкування.
+                        </p>
+                    </div>
+
+                    <div class="messages-list" id="messagesList"></div>
+
+                </div>
+
+                <!-- Поле введення -->
+                <footer class="message-footer">
+
+                    <div class="encryption-note" id="encryptionNote">
+                        🔒 Повідомлення будуть зашифровані перед відправленням
+                    </div>
+
+                    <form class="message-form" id="messageForm">
+
+                        <input type="text"
+                               id="messageInput"
+                               placeholder="Напишіть повідомлення..."
+                               autocomplete="off"
+                               disabled>
+
+                        <button type="submit"
+                                id="sendButton"
+                                class="send-button"
+                                disabled>
+                            <span>Надіслати</span>
+                            <span>➤</span>
+                        </button>
+
+                    </form>
+
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Повідомлення про помилки -->
+    <div class="toast" id="toast"></div>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
