@@ -1,0 +1,119 @@
+/* Основні налаштування сторінки */
+html {
+    font-size: 14px;
+    min-height: 100%;
+    position: relative;
+}
+
+body {
+    margin: 0;
+    margin-bottom: 60px;
+    background-color: #0d1117;
+    color: #e6edf3;
+    font-family: Arial, sans-serif;
+}
+
+/* Навігаційна панель */
+.navbar {
+    background-color: #161b22 !important;
+    border-bottom: 1px solid #30363d;
+}
+
+.navbar-brand {
+    color: #58a6ff !important;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.nav-link {
+    color: #c9d1d9 !important;
+}
+
+    .nav-link:hover {
+        color: #58a6ff !important;
+    }
+
+/* Заголовки */
+h1, h2, h3, h4 {
+    color: #f0f6fc;
+}
+
+/* Основний контейнер */
+.container {
+    max-width: 1200px;
+}
+
+/* Картки тарифів */
+.subscription-card {
+    background-color: #161b22;
+    border: 1px solid #30363d !important;
+    border-radius: 16px;
+    color: #e6edf3;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .subscription-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 30px rgba(56, 139, 253, 0.15) !important;
+        border-color: #388bfd !important;
+    }
+
+    .subscription-card .card-title {
+        color: #58a6ff;
+    }
+
+    .subscription-card .text-secondary {
+        color: #8b949e !important;
+    }
+
+/* Кнопки */
+.btn-primary {
+    background-color: #2383e2;
+    border-color: #2383e2;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 10px 20px;
+}
+
+    .btn-primary:hover {
+        background-color: #0969da;
+        border-color: #0969da;
+    }
+
+/* Поля введення */
+.form-control {
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    color: #e6edf3;
+}
+
+    .form-control:focus {
+        background-color: #0d1117;
+        border-color: #388bfd;
+        color: #e6edf3;
+        box-shadow: 0 0 0 0.2rem rgba(56, 139, 253, 0.2);
+    }
+
+/* Підписи полів */
+.form-label {
+    color: #c9d1d9;
+}
+
+/* Нижня частина сторінки */
+.footer {
+    background-color: #161b22;
+    border-top: 1px solid #30363d;
+    color: #8b949e;
+    padding: 15px 0;
+}
+
+/* Адаптивність */
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2.2rem;
+    }
+
+    .subscription-card {
+        margin-bottom: 10px;
+    }
+}

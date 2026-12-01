@@ -1,0 +1,113 @@
+﻿@model БПтД_ЛБ_5.Models.Order
+
+@{
+    ViewData["Title"] = "Результат оплати";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+
+            <div class="card subscription-card shadow p-4 text-center">
+
+                @if (Model.Status == "Оплачено")
+                {
+                    <div class="mb-4">
+                        <i class="bi bi-check-circle-fill text-success"
+                           style="font-size: 64px;">
+                        </i>
+                    </div>
+
+                    <h2 class="fw-bold text-success mb-3">
+                        Оплату успішно завершено!
+                    </h2>
+
+                    <p class="text-secondary">
+                        Дякуємо за придбання підписки DigitalSpace.
+                        Ваш платіж підтверджено.
+                    </p>
+                }
+                else if (Model.Status == "Помилка оплати")
+                {
+                    <div class="mb-4">
+                        <i class="bi bi-x-circle-fill text-danger"
+                           style="font-size: 64px;">
+                        </i>
+                    </div>
+
+                    <h2 class="fw-bold text-danger mb-3">
+                        Помилка оплати
+                    </h2>
+
+                    <p class="text-secondary">
+                        Під час обробки платежу виникла помилка.
+                        Спробуйте здійснити оплату ще раз.
+                    </p>
+                }
+                else
+                {
+                    <div class="mb-4">
+                        <i class="bi bi-clock-fill text-warning"
+                           style="font-size: 64px;">
+                        </i>
+                    </div>
+
+                    <h2 class="fw-bold text-warning mb-3">
+                        Платіж очікує підтвердження
+                    </h2>
+
+                    <p class="text-secondary">
+                        Платіж ще не підтверджено платіжною системою.
+                        Перевірте статус замовлення пізніше.
+                    </p>
+                }
+
+                <hr />
+
+                <div class="text-start mb-4">
+
+                    <p>
+                        <strong>Номер замовлення:</strong>
+                        @Model.Id
+                    </p>
+
+                    <p>
+                        <strong>Покупець:</strong>
+                        @Model.CustomerName
+                    </p>
+
+                    <p>
+                        <strong>Електронна пошта:</strong>
+                        @Model.Email
+                    </p>
+
+                    <p>
+                        <strong>Тариф:</strong>
+                        @Model.PlanName
+                    </p>
+
+                    <p>
+                        <strong>Сума:</strong>
+                        $@Model.Amount.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) USD
+                    </p>
+
+                    <p>
+                        <strong>Статус замовлення:</strong>
+                        @Model.Status
+                    </p>
+
+                </div>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-primary btn-lg w-100">
+                    Повернутися на головну
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

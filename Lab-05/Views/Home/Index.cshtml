@@ -1,0 +1,73 @@
+﻿@model IEnumerable<БПтД_ЛБ_5.Models.SubscriptionPlan>
+
+@{
+    ViewData["Title"] = "Головна";
+}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">DigitalSpace</h1>
+
+        <p class="lead text-secondary">
+            Відкрийте для себе світ цифрового контенту
+        </p>
+
+        <p class="text-secondary">
+            Оберіть підписку, яка найкраще відповідає вашим потребам.
+        </p>
+    </div>
+
+    <div class="row justify-content-center g-4">
+
+        @foreach (var plan in Model)
+        {
+            <div class="col-md-4">
+
+                <div class="card h-100 shadow border-0 subscription-card">
+
+                    <div class="card-body text-center p-4">
+
+                        <h3 class="card-title fw-bold mb-3">
+                            @plan.Name
+                        </h3>
+
+                        <p class="text-secondary">
+                            @plan.Description
+                        </p>
+
+                        <div class="my-4">
+                            <span class="display-5 fw-bold">
+                                $@plan.Price.ToString("0.00")
+                            </span>
+
+                            <p class="text-secondary mt-2">
+                                на @plan.DurationDays днів
+                            </p>
+                        </div>
+
+                        <div class="mb-4">
+                            <p>
+                                <i class="bi bi-check-circle-fill text-primary"></i>
+                                @plan.Features
+                            </p>
+                        </div>
+
+                        <a asp-controller="Order"
+                           asp-action="Create"
+                           asp-route-planId="@plan.Id"
+                           class="btn btn-primary btn-lg w-100">
+                            Обрати тариф
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+</div>
